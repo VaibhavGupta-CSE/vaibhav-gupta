@@ -56,9 +56,31 @@
         "padding-block-start": 40,
         "padding-block-end": 80
       }
+    },
+    "first_section_fFhCWL": {
+      "type": "first-section",
+      "name": "First Section",
+      "settings": {
+        "text_1": "TISSO VISON",
+        "text_2": "Find the ideal gift for your loved ones.",
+        "text_3": "The Gift Guide",
+        "text_4": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.",
+        "text_5": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL",
+        "button_1_text": "CHOOSE GIFT",
+        "button_1_link": "#",
+        "button_2_text": "SHOP NOW",
+        "button_2_link": "#",
+        "image_1": "shopify://shop_images/Frame.png",
+        "image_2": "shopify://shop_images/Frame_1.png",
+        "text_mobile": "Find the ideal gift for your loved ones.",
+        "mobile_text2": "The Gift Guide",
+        "mobile_text3": "Discover Joy: Your Ultimate Holiday Gift Destination.",
+        "mobile_image": "shopify://shop_images/Frame_2.png"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "first_section_fFhCWL"
   ]
 }
