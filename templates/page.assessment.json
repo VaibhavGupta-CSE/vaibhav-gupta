@@ -77,10 +77,28 @@
         "mobile_text3": "Discover Joy: Your Ultimate Holiday Gift Destination.",
         "mobile_image": "shopify://shop_images/Frame_2.png"
       }
+    },
+    "second_section_j3pTk3": {
+      "type": "second-section",
+      "name": "Second Section",
+      "settings": {
+        "details": "Tisso vison in the wild",
+        "products": [
+          "black-leather-bag",
+          "blue-silk-tuxedo",
+          "chequered-red-shirt",
+          "classic-leather-jacket",
+          "classic-varsity-top",
+          "dark-denim-top"
+        ],
+        "add_icon": "shopify://shop_images/Group_1000008180.png",
+        "close_icon": "shopify://shop_images/Group_1000008184.png"
+      }
     }
   },
   "order": [
     "main",
-    "first_section_fFhCWL"
+    "first_section_fFhCWL",
+    "second_section_j3pTk3"
   ]
 }
