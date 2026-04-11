@@ -1,0 +1,416 @@
+<style>
+    p, h1{
+        margin: 0;
+        padding: 0;
+    }
+    img{
+        object-fit: contain;
+    }
+
+    .firstblock{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #F5F5F5;
+        padding: 0 50px;
+        min-height: 64px;
+    }
+    .small-text{
+font-family: "Jost";
+font-weight: 400;
+font-size: 16px;
+line-height: 13.42px;
+letter-spacing: 0px;
+text-align: center;
+vertical-align: middle;
+background-color: #F5F5F5;
+padding: 10px 0;
+    }
+    .brand{
+        font-weight: 700;
+        font-size: 24px;
+    }
+
+    .btn-1 {
+  position: relative;
+  display: inline-block;
+  padding: 12px 28px;
+  color: #000;
+  text-decoration: none;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.3s ease;
+  background: #FFF544;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.btn-1:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-1:hover {
+  color: #fff;
+}
+
+/* styles for second button  */
+
+ .btn-2 {
+  position: relative;
+  display: inline-block;
+  padding: 12px 28px;
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.3s ease;
+  background: #000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+
+.btn-2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #FFF544;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+
+.btn-2:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-2:hover {
+  color: #000;
+}
+
+
+
+.arrow {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.second-container{
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+}
+.second-inner{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-left: 70px;
+}
+.gift-guide{
+    font-family: "Jost";
+font-weight: 500;
+font-style: Medium;
+font-size: 70px;
+leading-trim: NONE;
+line-height: 100%;
+letter-spacing: 0px;
+vertical-align: middle;
+
+}
+.gift-text{
+    font-family: Jost;
+font-weight: 400;
+font-style: Regular;
+font-size: 20px;
+leading-trim: NONE;
+line-height: 140%;
+letter-spacing: 0px;
+vertical-align: middle;
+}
+.inner-container-mobile{
+    display: none;
+}
+    
+/* Mobile Design CSS */
+
+@media screen and (max-width:1024px){
+    .inner-container{
+        display: none;
+    }
+.inner-container-mobile{
+    display: block;
+}
+.first-block-mobile{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    background-color: #F7F7F7;
+    gap: 30%;
+    padding: 10px;
+}
+.first-block-mobile h1{
+    font-size: 20px;
+}
+.icon-2 {
+  display: none;
+}
+
+.toggle-link.active .icon-1 {
+  display: none;
+}
+
+.toggle-link.active .icon-2 {
+  display: inline-block;
+}
+
+.inner-text-mobile
+
+/* optional smooth feel */
+.icon {
+  transition: all 0.2s ease;
+}
+.inner-text-mobile{
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    background-color: #F7F7F7;
+    opacity: 0;
+  transition: all 0.3s ease;
+}
+.inner-text-mobile.active {
+  display: flex;
+  opacity: 1;
+}
+.second-block{
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+    position: relative;
+}
+.mobile-para{
+    margin-top: 20px;
+    text-align: center;
+}
+.small-text{
+    font-size: 14px;
+    width: 100%;
+}
+.image-button{
+            width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: end;
+}
+.btn-2{
+    position: absolute;
+    margin-bottom: 30px;
+}
+}
+</style>
+
+
+<div class="first-section-container">
+    <div class="inner-container">
+        <div class="firstblock">
+            {% if section.settings.text_1 != blank%}
+                <p class="brand">{{ section.settings.text_1 }}</p>
+            {% endif %}
+             {% if section.settings.text_2 != blank%}
+                <p class="small-text">{{ section.settings.text_2 }}</p>
+            {% endif %}
+             {% if section.settings.button_1_link != blank%}
+                 <a class="btn-1" href="{{ section.settings.button_1_link }}">{{ section.settings.button_1_text }}
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24">
+    <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/>
+  </svg>
+                 </a>
+            {% endif %}
+            </div>
+             {% if section.settings.image_1 != blank%}
+                <img src="{{ section.settings.image_1 | image_url: width: 1400 }}" alt="image-1">
+            {% endif %}
+            <div class="second-container">
+                <div class="second-inner">
+            {% if section.settings.text_3 != blank%}
+                <h1 class="gift-guide">{{ section.settings.text_3 }}</h1>
+            {% endif %}
+            {% if section.settings.text_4 != blank%}
+                <p class="gift-text">{{ section.settings.text_4 }}</p>
+            {% endif %}
+            {% if section.settings.button_2_link != blank%}
+                <a class="btn-2" href="{{ section.settings.button_2_link }}">{{ section.settings.button_2_text }}
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24">
+    <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/>
+  </svg>
+                </a>
+            {% endif %}
+            </div>
+            {% if section.settings.image_2 != blank%}
+                <img src="{{ section.settings.image_2 | image_url: width: 1400 }}" alt="image-2">
+            {% endif %}
+            </div>
+            {% if section.settings.text_5 != blank%}
+                <p class="small-text">{{ section.settings.text_5 }}</p>
+            {% endif %}
+        </div>
+        <div class="inner-container-mobile">
+            <div class="first-block-mobile">
+                <a id="toggleLink" class="toggle-link">
+                    
+<svg class="icon-1" width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 6H19" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1 1H19" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1 11H19" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+<svg class="icon-2" width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 13.9994L13.7279 1.2715" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1 1L13.7279 13.7279" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+                </a>
+                <h1>{{section.settings.text_1}}</h1>
+            </div>
+            <div class="inner-text-mobile">
+                <p>{{section.settings.text_mobile}}</p>
+                <a class="btn-1" href="{{ section.settings.button_1_link }}">{{ section.settings.button_1_text }}
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24">
+    <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/>
+  </svg>
+                 </a>
+            </div>
+            <div class="second-block">
+                <div class="mobile-para">
+                <h2>{{ section.settings.mobile_text2 }}</h2>
+                <p>{{ section.settings.mobile_text3 }}</p>
+                </div>
+                <div class="image-button">
+                <img src="{{ section.settings.mobile_image | image_url: width: 800 }}" alt="image-4">
+                <a class="btn-2" href="{{ section.settings.button_2_link }}">{{ section.settings.button_2_text }}
+                    <svg class="arrow" width="16" height="16" viewBox="0 0 24 24">
+    <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/>
+  </svg>
+                </a>
+                </div>
+                <p class="small-text">{{ section.settings.text_5 }}</p>
+            </div>
+        </div>
+    </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const link = document.getElementById("toggleLink");
+     const content = document.querySelector(".inner-text-mobile");
+
+      if (!link || !content) return;
+
+    link.addEventListener("click", function (e) {
+      e.preventDefault(); // stops page jump
+      link.classList.toggle("active");
+      content.classList.toggle("active");
+    });
+  });
+    </script>
+{% schema %}
+{
+  "name": "First Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text 1"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text 2"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text 3"
+      
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Text 4"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Text 5"
+    },
+    {
+      "type": "text",
+      "id": "button_1_text",
+      "label": "Button 1 Text"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Button 1 Link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_text",
+      "label": "Button 2 Text"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2"
+    },
+    {
+      "type": "text",
+      "id": "text_mobile",
+      "label": "Text Mobile"
+    },
+    {
+      "type": "text",
+      "id": "mobile_text2",
+      "label": "Text 2"
+    },
+    {
+      "type": "text",
+      "id": "mobile_text3",
+      "label": "Text 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Image Mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "First Section"
+    }
+  ]
+}
+{% endschema %}
